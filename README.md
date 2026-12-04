@@ -6,7 +6,7 @@ This project builds a machine-learning pipeline to predict the **68-team NCAA Di
 
 The pipeline combines historical tournament results with team-level ratings from **Bart Torvik**. It trains separate Random Forest models for automatic bids and at-large bids, then trains a regression model to estimate tournament seeds. A chronological validation process evaluates the models on past seasons before the final models generate the target-season field.
 
-The full implementation is in [`Model.py`](Model.py).
+The full implementation is in [`model.py`](model.py).
 
 ## Projected 2026 Tournament Field
 
