@@ -1,0 +1,38 @@
+---
+title: "NCAA March Madness Tournament Selection & Seeding Predictor"
+format: gfm
+---
+
+## Project overview
+
+This repository contains a Python pipeline that predicts the NCAA Division I men's basketball tournament field, classifies automatic and at-large selections, and assigns tournament seeds.
+
+The complete executable implementation is maintained in [`Model.py`](Model.py). Keeping the model in a standalone Python file makes it straightforward to run locally from VS Code, a terminal, or another Python environment.
+
+## Pipeline stages
+
+1. Retrieve archived Bart Torvik team ratings for each configured season.
+2. Scrape historical tournament teams and seeds.
+3. Normalize and match team names across the two sources.
+4. Engineer conference-relative features.
+5. Train and chronologically validate automatic-bid and at-large classifiers.
+6. Construct a 68-team projected field.
+7. Train the seed regression model and assign seeds.
+8. Export predictions, validation metrics, feature importance, and trained models.
+
+## Run the model
+
+From the repository directory:
+
+```bash
+pip install -r requirements.txt
+python Model.py
+```
+
+The script's configuration—including `TRAIN_SEASONS`, `TARGET_SEASON`, `SELECTION_SUNDAY`, and `FORCE_REFRESH`—is near the top of `Model.py`.
+
+## Generated files
+
+The script saves its primary outputs under `~/Documents/march_madness_predictor/outputs/`. It also creates a local cache directory under the current working directory to avoid repeatedly downloading historical source data.
+
+See [`README.md`](README.md) for the feature list, data sources, validation metrics, output descriptions, and project limitations.
